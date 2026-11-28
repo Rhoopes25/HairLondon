@@ -35,6 +35,8 @@ function standIn(src: string, caption: string): PortfolioPhoto {
     alt: `Placeholder image standing in for a photo of: ${caption}`,
     caption,
     placeholder: true,
+    // Men's and beard photos hide when the men's services flag is off.
+    ...(/placeholder-(mens|beard)-/.test(src) ? { area: 'mens' as const } : {}),
   };
 }
 

@@ -156,7 +156,8 @@ Follow `local-locks-design-system/README.md`. The non-negotiables:
 Current host: GitHub Pages (`https://rhoopes25.github.io/HairLondon/`), hash routing. The host must stay swappable by configuration alone:
 
 - Never hard-code a base path, host, or router mode. Use `assetUrl()` for public assets and the router `basename`.
-- Only `app/config.ts` reads `import.meta.env` (`VITE_BASE`, `VITE_ROUTER_MODE`, `VITE_API_URL`).
+- Only `app/config.ts` reads `import.meta.env` (`VITE_BASE`, `VITE_ROUTER_MODE`, `VITE_API_URL`, `VITE_FEATURE_FLAGS`).
+- **Feature flags** (`docs/feature-flags.md`): men's services are built but **off by default**; `?flags=mens` before the `#` turns them on for one visit. Hide switched-off things through `Services.offeredServiceIds` / `offeredAreas` and the filtered roster, never by deleting seed data.
 - Host-specific files live in `deploy/<target>/` and are applied by `scripts/postbuild.ts` (`DEPLOY_TARGET`). `.github/workflows/ci.yml` is host-neutral and each host's deploy workflow reuses it, then runs its own build script (the base path is baked in at build time). Steps for switching hosts are in `docs/deployment.md`.
 - As of 2026-10-10 the live URL serves the teammates' old static site from `main` (Pages source is "Deploy from a branch"). It will not show this app until a repo admin switches the source to GitHub Actions and `Review_Main` is merged to `main`; order and warnings are in `docs/deployment.md`. The React deploy has **not** been verified on the live host.
 

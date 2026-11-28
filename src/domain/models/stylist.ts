@@ -15,6 +15,11 @@ export interface PortfolioPhoto {
    * tile until she has her own. Search for `placeholder: true` in the seed to find every one to swap.
    */
   readonly placeholder?: boolean;
+  /**
+   * Set when the photo shows a specialty that can be switched off (men's cuts and beards), so the
+   * photo hides with it. See src/domain/features/feature-flags.ts.
+   */
+  readonly area?: SpecialtyArea;
 }
 
 /** Where her chair is. Sample data: the addresses are made up for the prototype. */

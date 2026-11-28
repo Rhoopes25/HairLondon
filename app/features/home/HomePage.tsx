@@ -10,8 +10,9 @@ import { Hero, QuietLink } from '@app/ui';
 import type { HeroAction } from '@app/ui';
 
 /**
- * The entry screen. The first and biggest thing says what this is for (local stylists and barbers
- * you can trust) and who it is for (everyone). Two large ways in sit under it, and only one is
+ * The entry screen. The first and biggest thing says what this is for (local stylists you can
+ * trust) and who it is for (moms booking for themselves and their kids; with men's services
+ * switched on, everyone). Two large ways in sit under it, and only one is
  * filled, so they never compete. Booking leads, because user testing found people wanted to get
  * to a time faster:
  *
@@ -26,7 +27,7 @@ import type { HeroAction } from '@app/ui';
 export function HomePage() {
   const account = useAccount();
   const appointments = useAppointments();
-  const { catalog, clock } = useServices();
+  const { catalog, clock, flags } = useServices();
   const last = account ? latestBooking(account, appointments) : null;
   const upcoming = account ? nextVisit(account, appointments, clock) : null;
   const stylist = useStylist(last?.stylistId);
@@ -48,8 +49,16 @@ export function HomePage() {
       imageSrcSet={photoSrcSet('images/home.jpg')}
       imageLabel="A stylist holding her shears"
       title="Local Locks"
-      tagline="Local stylists and barbers you can trust."
-      welcome="Haircuts, color, and beard trims for everyone: women, men, and kids."
+      tagline={
+        flags.mensServices
+          ? 'Local stylists and barbers you can trust.'
+          : 'Local stylists you can trust.'
+      }
+      welcome={
+        flags.mensServices
+          ? 'Haircuts, color, and beard trims for everyone: women, men, and kids.'
+          : 'Haircuts and color for you, and quick cuts for your kids.'
+      }
       actions={actions}
       extra={
         account && upcoming ? (
