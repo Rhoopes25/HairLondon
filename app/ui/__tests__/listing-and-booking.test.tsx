@@ -455,7 +455,7 @@ describe('BookNowBar', () => {
 });
 
 describe('BookNowBar in a PageIntro', () => {
-  it('comes before the title, so it is still the first thing on a phone', () => {
+  it('comes right after the title and its line, so it reads as part of the page', () => {
     renderWithRouter(
       <PageIntro title="Stylists" action={<BookNowBar to="/book" inIntro />}>
         Meet them.
@@ -463,7 +463,7 @@ describe('BookNowBar in a PageIntro', () => {
     );
     const link = screen.getByRole('link', { name: 'Book Now' });
     const heading = screen.getByRole('heading', { level: 1, name: 'Stylists' });
-    expect(link.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(heading.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 

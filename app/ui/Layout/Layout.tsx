@@ -13,8 +13,8 @@ export function PageIntro({
   title: string;
   children?: ReactNode;
   /**
-   * The page's main action (Book Now). First on a phone, where it is the way in; beside the title
-   * from md up, so it does not float alone above the page.
+   * The page's main action (Book Now). Right under the title and line on a phone, full width;
+   * beside the title from sm up. Never floating alone above the page.
    */
   action?: ReactNode;
   /** Booking steps move focus to the new heading. */
@@ -23,14 +23,16 @@ export function PageIntro({
   large?: boolean;
 }) {
   return (
-    <section className={cx(styles.intro, large && styles.introLarge, action != null && styles.withAction)}>
-      {action != null ? <div className={styles.action}>{action}</div> : null}
+    <section
+      className={cx(styles.intro, large && styles.introLarge, action != null && styles.withAction)}
+    >
       <div className={styles.text}>
         <h1 ref={titleRef} tabIndex={titleRef ? -1 : undefined}>
           {title}
         </h1>
         {children ? <p>{children}</p> : null}
       </div>
+      {action != null ? <div className={styles.action}>{action}</div> : null}
     </section>
   );
 }
