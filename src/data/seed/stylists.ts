@@ -104,7 +104,11 @@ export const STYLISTS: readonly Stylist[] = [
         'Creamy blonde highlights, long wavy hair',
       ),
       standIn('images/placeholder-mens-1.jpg', 'Men’s taper with a textured top, short wavy hair'),
-      standIn('images/placeholder-kids-1.jpg', 'Kids’ cut, short straight hair'),
+      work(
+        'images/kids-london.jpg',
+        'Smiling boy in a salon chair with a short side-swept cut',
+        'Kids’ cut, short straight hair',
+      ),
     ],
     reviews: LONDON_REVIEWS,
   },
@@ -193,7 +197,11 @@ export const STYLISTS: readonly Stylist[] = [
       ),
       standIn('images/placeholder-mens-2.jpg', 'Men’s textured crop, short wavy hair'),
       standIn('images/placeholder-beard-1.jpg', 'Beard trim and neckline, short full beard'),
-      standIn('images/placeholder-kids-2.jpg', 'Kids’ cut, short straight hair'),
+      work(
+        'images/kids-kai.jpg',
+        'Smiling girl in a salon chair with long copper hair and straight-across bangs',
+        'Kids’ cut with bangs, long straight hair',
+      ),
       borrowed(
         'images/work-6.jpg',
         'Soft golden brown hair with long face-framing layers',
