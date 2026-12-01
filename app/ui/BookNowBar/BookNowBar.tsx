@@ -6,6 +6,8 @@ export interface BookNowBarProps {
   to: string;
   /** "Book Now" everywhere; "Book Now with London" on her own pages. */
   label?: string;
+  /** In a PageIntro's action slot: the intro supplies the spacing and placement. */
+  inIntro?: boolean;
 }
 
 /**
@@ -13,9 +15,9 @@ export interface BookNowBarProps {
  * Booking is the thing most people came to do, so it sits at the top instead of waiting for them
  * to scroll. Home has its own in the hero, and the Book page is already booking, so neither uses this.
  */
-export function BookNowBar({ to, label = 'Book Now' }: BookNowBarProps) {
+export function BookNowBar({ to, label = 'Book Now', inIntro = false }: BookNowBarProps) {
   return (
-    <div className={styles.bar}>
+    <div className={inIntro ? styles.inIntro : styles.bar}>
       <LinkButton to={to} size="lg" fullWidth>
         {label}
       </LinkButton>

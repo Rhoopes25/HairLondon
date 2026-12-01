@@ -8,3 +8,20 @@
 .bar a {
   max-width: 24rem;
 }
+
+/* Inside a PageIntro: full width on a phone, a fixed comfortable width beside the title from md. */
+.inIntro {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.inIntro a {
+  max-width: 24rem;
+}
+
+@media (min-width: 900px) {
+  .inIntro a {
+    width: 16rem;
+  }
+}

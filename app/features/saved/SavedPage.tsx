@@ -23,8 +23,9 @@ export function SavedPage() {
   if (!account) {
     return (
       <>
-        <BookNowBar to="/book" />
-        <PageIntro title="Saved stylists">The ones you want to come back to.</PageIntro>
+        <PageIntro action={<BookNowBar to="/book" inIntro />} title="Saved stylists">
+          The ones you want to come back to.
+        </PageIntro>
         <div className={styles.signedOut}>
           <p>Sign in to see your saved stylists, and tap Save on any profile to add one.</p>
           <div className={styles.actions}>
@@ -42,8 +43,9 @@ export function SavedPage() {
 
   return (
     <>
-      <BookNowBar to="/book" />
-      <PageIntro title="Saved stylists">The ones you want to come back to.</PageIntro>
+      <PageIntro action={<BookNowBar to="/book" inIntro />} title="Saved stylists">
+        The ones you want to come back to.
+      </PageIntro>
       {saved.length === 0 ? (
         <>
           <EmptyNote>

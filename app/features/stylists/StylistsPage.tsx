@@ -11,7 +11,7 @@ import { searchStylistsByText } from '@src/domain/stylists/text-search';
 import { useDocumentTitle } from '@app/hooks/usePageBehavior';
 import { profilePath, readBrowse, stylistsSearch } from '@app/lib/links';
 import { stylistCardIdentity, stylistPreview, workThumbnails } from '@app/lib/stylist-card';
-import { useDistanceOrigin, useMyLocation, useStylists } from '@app/services';
+import { useDistanceOrigin, useMyLocation, useServices, useStylists } from '@app/services';
 import {
   BookNowBar,
   Button,
@@ -34,6 +34,7 @@ import styles from './StylistsPage.module.css';
  */
 export function StylistsPage() {
   const stylists = useStylists();
+  const { flags } = useServices();
   const myLocation = useMyLocation();
   const origin = useDistanceOrigin();
   const { status, locate, standInSample, forget } = useLocateMe();
@@ -66,10 +67,10 @@ export function StylistsPage() {
 
   return (
     <>
-      <BookNowBar to="/book" />
-      <PageIntro title="Stylists" large>
-        Meet the local stylists and barbers behind the work, then choose the one you want to book
-        with.
+      <PageIntro action={<BookNowBar to="/book" inIntro />} title="Stylists" large>
+        {flags.mensServices
+          ? 'Meet the local stylists and barbers behind the work, then choose the one you want to book with.'
+          : 'Meet the local stylists behind the work, then choose the one you want to book with.'}
       </PageIntro>
 
       <div className={styles.tools}>
