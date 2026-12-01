@@ -51,6 +51,7 @@ export function AppointmentCard({
       {phase === 'past' && stylist ? (
         <LinkButton
           className={styles.again}
+          variant="outline"
           to={bookingPath({
             stylistId: appointment.stylistId,
             serviceIds: appointment.serviceIds,
