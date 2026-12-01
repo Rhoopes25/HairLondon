@@ -48,7 +48,7 @@ describe('my appointments', () => {
   });
 
   it('lists upcoming visits soonest first, with cancelled ones kept separate', async () => {
-    const { services } = renderApp('/appointments');
+    const { services, user } = renderApp('/appointments');
     await screen.findByRole('heading', { level: 1, name: 'My appointments' });
     const later = services.appointments.add({
       stylistId: 'sadie',
@@ -67,7 +67,41 @@ describe('my appointments', () => {
     expect(within(upcoming.parentElement as HTMLElement).getAllByRole('link')).toHaveLength(1);
     const cancelled = screen.getByRole('heading', { name: 'Cancelled' })
       .parentElement as HTMLElement;
+    // Cancelled visits stay folded away until she asks for them.
+    expect(within(cancelled).queryByRole('link')).not.toBeInTheDocument();
+    await user.click(within(cancelled).getByRole('button', { name: 'Show 1 cancelled visit' }));
     expect(within(cancelled).getByRole('link')).toHaveTextContent('Color with Sadie Morgan');
+  });
+});
+
+describe('a long history', () => {
+  it('shows the newest three past visits, then the rest on request', async () => {
+    const { services, user } = renderApp('/appointments');
+    await screen.findByRole('heading', { level: 1, name: 'My appointments' });
+    for (const date of ['2026-09-01', '2026-09-08', '2026-09-15', '2026-09-22']) {
+      services.appointments.add({
+        stylistId: 'sadie',
+        serviceIds: ['haircut'],
+        date: date as IsoDate,
+        start: minuteOfDay(10),
+        durationMin: durationMin(60),
+        total: 40,
+        name: 'Maren',
+        phone: '(555) 123-4567',
+      });
+    }
+    const past = (await screen.findByRole('heading', { name: 'Past visits' }))
+      .parentElement as HTMLElement;
+    const total = 5;
+    const more = within(past).getByRole('button', { name: `Show all ${total} past visits` });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(within(past).getAllByRole('article')).toHaveLength(3);
+    await user.click(more);
+    expect(within(past).getAllByRole('article')).toHaveLength(total);
+    expect(within(past).getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
   });
 });
 
@@ -131,6 +165,9 @@ describe('cancelling', () => {
     expect(services.appointments.get(id)?.status).toBe('cancelled');
 
     const cancelled = await screen.findByRole('heading', { name: 'Cancelled' });
+    await user.click(
+      within(cancelled.parentElement as HTMLElement).getByRole('button', { name: /^Show 1 / }),
+    );
     expect(within(cancelled.parentElement as HTMLElement).getByRole('link')).toHaveTextContent(
       'Cancelled',
     );

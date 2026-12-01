@@ -4,6 +4,12 @@
   gap: 0.65rem;
 }
 
+.more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) 0 var(--space-5);
+}
+
 .cta {
   display: flex;
   justify-content: center;
