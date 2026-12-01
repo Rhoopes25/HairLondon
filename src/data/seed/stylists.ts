@@ -16,15 +16,6 @@ function work(src: string, alt: string, caption: string): PortfolioPhoto {
 }
 
 /**
- * PLACEHOLDER: a real photo borrowed from another stylist's gallery so this one is not thin.
- * The caption describes what the photo actually shows. Swap in her own photo, then use `work`.
- * Find every one with `placeholder: true`, or by searching this file for "borrowed(".
- */
-function borrowed(src: string, alt: string, caption: string): PortfolioPhoto {
-  return { src, alt, caption, placeholder: true };
-}
-
-/**
  * PLACEHOLDER: a generated tile that says "Placeholder" on it, standing in for a men's, beard, or
  * kids' cut photo we do not have yet. Swap in a real photo, then use `work`.
  * Find every one by searching this file for "standIn(".
@@ -138,25 +129,25 @@ export const STYLISTS: readonly Stylist[] = [
         'Long lavender waves with a soft, deeper root',
         'Lavender pastel color, long wavy hair',
       ),
-      borrowed(
-        'images/work-2.jpg',
-        'Glossy jet black hair in long, soft layers',
-        'Rich dark color with soft layers, long hair',
+      work(
+        'images/sadie-3.jpg',
+        'Glossy deep espresso brunette with full bangs, long and straight',
+        'Rich espresso brunette with bangs, long straight hair',
       ),
-      borrowed(
-        'images/work-6.jpg',
-        'Soft golden brown hair with long face-framing layers',
-        'Golden brown color with face-framing layers, long straight hair',
+      work(
+        'images/sadie-4.jpg',
+        'Icy pastel blue color, sleek and shoulder-length, with a side part',
+        'Icy blue pastel color, long straight hair',
       ),
-      borrowed(
-        'images/work-4.jpg',
-        'Bronde waves blended from root to ends, seen from the back',
-        'Bronde blend, long wavy hair',
+      work(
+        'images/sadie-5.jpg',
+        'Soft brown color blended through natural silver, with long layers and bangs',
+        'Gray blending in soft brown, long straight hair',
       ),
-      borrowed(
-        'images/work-3.jpg',
-        'Ash blonde balayage with curtain bangs',
-        'Smoky ash blonde, long hair',
+      work(
+        'images/sadie-6.jpg',
+        'Rich copper red with long layers and curtain bangs',
+        'Copper red color with curtain bangs, long hair',
       ),
     ],
     reviews: SADIE_REVIEWS,
@@ -202,10 +193,10 @@ export const STYLISTS: readonly Stylist[] = [
         'Smiling girl in a salon chair with long copper hair and straight-across bangs',
         'Kids’ cut with bangs, long straight hair',
       ),
-      borrowed(
-        'images/work-6.jpg',
-        'Soft golden brown hair with long face-framing layers',
-        'Layered haircut, long straight hair',
+      work(
+        'images/kai-3.jpg',
+        'Short layered pixie cut in dark brown with a soft side-swept fringe, seen from the side',
+        'Pixie cut with soft fringe, short straight hair',
       ),
     ],
     reviews: KAI_REVIEWS,
@@ -242,25 +233,25 @@ export const STYLISTS: readonly Stylist[] = [
         'Dark root melting into ash blonde balayage on loose waves',
         'Dark root blended into ash blonde balayage, long wavy hair',
       ),
-      borrowed(
-        'images/work-1.jpg',
-        'Icy platinum balayage on long, loose waves',
-        'Icy platinum balayage, long wavy hair',
+      work(
+        'images/brooke-3.jpg',
+        'Bright platinum blonde, long and straight, with wispy bangs',
+        'Platinum blonde with wispy bangs, long straight hair',
       ),
-      borrowed(
-        'images/work-5.jpg',
-        'Creamy blonde highlights on long waves, seen from the back',
-        'Creamy blonde highlights, long wavy hair',
+      work(
+        'images/brooke-4.jpg',
+        'Golden honey highlights on long, sleek hair with a soft root',
+        'Golden honey highlights, long straight hair',
       ),
-      borrowed(
-        'images/work-3.jpg',
-        'Ash blonde balayage with curtain bangs',
-        'Ash blonde balayage with curtain bangs, long hair',
+      work(
+        'images/brooke-5.jpg',
+        'Lived-in caramel balayage on brunette waves, grown out softly from the root',
+        'Lived-in caramel balayage, medium wavy hair',
       ),
-      borrowed(
-        'images/work-4.jpg',
-        'Bronde waves blended from root to ends, seen from the back',
-        'Bronde balayage, long wavy hair',
+      work(
+        'images/brooke-6.jpg',
+        'Bright face-framing blonde highlights on a wavy shoulder-length lob',
+        'Blonde highlights on a wavy lob',
       ),
     ],
     reviews: BROOKE_REVIEWS,
