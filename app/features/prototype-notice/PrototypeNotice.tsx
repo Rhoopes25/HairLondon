@@ -23,7 +23,7 @@ export function PrototypeNotice() {
       </p>
       <h3 className={styles.heading}>What&rsquo;s pretend</h3>
       <ul className={styles.list}>
-        <li>Most stylists, and all of the reviews, are samples.</li>
+        <li>All stylists and reviews are samples.</li>
         <li>
           Some portfolio photos are AI-generated, standing in for a stylist&rsquo;s real work.
         </li>

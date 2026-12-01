@@ -145,7 +145,7 @@ describe('early-prototype notice', () => {
     expect(dialog).toHaveTextContent(
       'Find a stylist whose work you trust, then book a time that fits your day.',
     );
-    expect(dialog).toHaveTextContent('Most stylists, and all of the reviews, are samples.');
+    expect(dialog).toHaveTextContent('All stylists and reviews are samples.');
     expect(dialog).toHaveTextContent('It isn’t supposed to look polished.');
     expect(dialog).toHaveTextContent('Nothing you book here is real.');
     await user.click(screen.getByRole('button', { name: 'Got it' }));
