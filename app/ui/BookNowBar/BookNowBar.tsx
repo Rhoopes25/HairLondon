@@ -18,7 +18,7 @@ export interface BookNowBarProps {
 export function BookNowBar({ to, label = 'Book Now', inIntro = false }: BookNowBarProps) {
   return (
     <div className={inIntro ? styles.inIntro : styles.bar}>
-      <LinkButton to={to} size="lg" fullWidth>
+      <LinkButton to={to} size={inIntro ? "md" : "lg"} fullWidth={!inIntro}>
         {label}
       </LinkButton>
     </div>

@@ -9,25 +9,10 @@
   max-width: 24rem;
 }
 
-/* Inside a PageIntro: full width on a phone, a fixed comfortable width beside the title from md. */
-.inIntro {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
+/*
+ * Inside a PageIntro: a regular-size button that belongs to the title, not a banner. Lined up
+ * with the title on a phone, beside it from sm.
+ */
 .inIntro a {
-  max-width: 24rem;
-}
-
-@media (min-width: 640px) {
-  .inIntro a {
-    width: 14rem;
-  }
-}
-
-@media (min-width: 900px) {
-  .inIntro a {
-    width: 16rem;
-  }
+  padding-inline: var(--space-6);
 }
