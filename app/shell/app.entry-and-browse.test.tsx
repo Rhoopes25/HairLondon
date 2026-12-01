@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryStorageAdapter } from '@src/data/storage/memory-storage-adapter';
 import { renderApp } from '@app/test/renderApp';
@@ -120,9 +120,21 @@ describe('entry screen', () => {
     await user.click(within(nav).getByRole('link', { name: 'Book' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Book' })).toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: 'Book' })).toHaveAttribute('aria-current', 'page');
-    for (const label of ['Appointments', 'Saved']) {
-      expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument();
-    }
+    expect(within(nav).getByRole('link', { name: 'Appointments' })).toBeInTheDocument();
+  });
+
+  it('shows Saved in the nav only once she is signed in', async () => {
+    const { services } = renderApp('/');
+    const nav = await screen.findByRole('navigation', { name: 'Main' });
+    expect(within(nav).queryByRole('link', { name: 'Saved' })).not.toBeInTheDocument();
+    act(() => {
+      services.accounts.create({
+        name: 'Rachel',
+        phone: '(801) 555-0142',
+        email: 'rachel@example.com',
+      });
+    });
+    expect(within(nav).getByRole('link', { name: 'Saved' })).toBeInTheDocument();
   });
 });
 
