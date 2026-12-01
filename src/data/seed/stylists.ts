@@ -125,18 +125,18 @@ export const STYLISTS: readonly Stylist[] = [
         'Caramel highlights on deep brunette, long curled hair',
       ),
       work(
-        'images/sadie-2.jpg',
-        'Long lavender waves with a soft, deeper root',
-        'Lavender pastel color, long wavy hair',
-      ),
-      work(
         'images/sadie-3.jpg',
         'Glossy deep espresso brunette with full bangs, long and straight',
         'Rich espresso brunette with bangs, long straight hair',
       ),
       work(
+        'images/sadie-2.jpg',
+        'Long lavender waves with a soft, deeper root',
+        'Lavender pastel color, long wavy hair',
+      ),
+      work(
         'images/sadie-4.jpg',
-        'Icy pastel blue color, sleek and shoulder-length, with a side part',
+        'Icy pastel blue color on long, sleek hair, shown close on the lengths',
         'Icy blue pastel color, long straight hair',
       ),
       work(
@@ -229,24 +229,24 @@ export const STYLISTS: readonly Stylist[] = [
         'Caramel and honey highlights, long wavy hair',
       ),
       work(
-        'images/brooke-2.jpg',
-        'Dark root melting into ash blonde balayage on loose waves',
-        'Dark root blended into ash blonde balayage, long wavy hair',
-      ),
-      work(
-        'images/brooke-3.jpg',
-        'Bright platinum blonde, long and straight, with wispy bangs',
-        'Platinum blonde with wispy bangs, long straight hair',
-      ),
-      work(
         'images/brooke-4.jpg',
         'Golden honey highlights on long, sleek hair with a soft root',
         'Golden honey highlights, long straight hair',
       ),
       work(
+        'images/brooke-2.jpg',
+        'Dark root melting into ash blonde balayage on loose waves',
+        'Dark root blended into ash blonde balayage, long wavy hair',
+      ),
+      work(
         'images/brooke-5.jpg',
         'Lived-in caramel balayage on brunette waves, grown out softly from the root',
         'Lived-in caramel balayage, medium wavy hair',
+      ),
+      work(
+        'images/brooke-3.jpg',
+        'Bright platinum blonde, long and straight, with wispy bangs',
+        'Platinum blonde with wispy bangs, long straight hair',
       ),
       work(
         'images/brooke-6.jpg',
