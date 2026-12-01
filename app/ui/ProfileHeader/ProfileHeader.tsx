@@ -17,6 +17,11 @@ export interface ProfileHeaderProps {
   bio: string;
   /** A small control beside the name, e.g. the save button. */
   aside?: ReactNode;
+  /**
+   * The main action, e.g. Book Now. Regular size so it belongs to the header instead of reading
+   * as a banner: under the bio on a phone, at the far right of the name row from md up.
+   */
+  action?: ReactNode;
   /** The tab row with its Book button. */
   children: ReactNode;
 }
@@ -33,6 +38,7 @@ export function ProfileHeader({
   reviewsTo,
   bio,
   aside,
+  action,
   children,
 }: ProfileHeaderProps) {
   return (
@@ -55,6 +61,7 @@ export function ProfileHeader({
           {aside ? <div className={styles.aside}>{aside}</div> : null}
         </div>
         <p className={styles.bio}>{bio}</p>
+        {action ? <div className={styles.action}>{action}</div> : null}
       </div>
       {children}
     </section>
