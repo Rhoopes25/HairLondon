@@ -24,6 +24,9 @@ export function PrototypeNotice() {
       <h3 className={styles.heading}>What&rsquo;s pretend</h3>
       <ul className={styles.list}>
         <li>Most stylists, and all of the reviews, are samples.</li>
+        <li>
+          Some portfolio photos are AI-generated, standing in for a stylist&rsquo;s real work.
+        </li>
         <li>Nothing you book here is real. Appointments are saved only in this browser.</li>
         <li>Reminder texts and payments aren&rsquo;t real.</li>
       </ul>

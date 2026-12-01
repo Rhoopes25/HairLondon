@@ -95,7 +95,9 @@ describe('trust: bigger galleries with captions', () => {
   it('names the hair type and the service in each caption', async () => {
     renderApp('/stylists/brooke');
     const panel = await screen.findByRole('tabpanel', { name: 'Portfolio' });
-    expect(within(panel).getByText('Icy platinum balayage, long wavy hair')).toBeInTheDocument();
+    expect(
+      within(panel).getByText('Platinum blonde with wispy bangs, long straight hair'),
+    ).toBeInTheDocument();
   });
 });
 
