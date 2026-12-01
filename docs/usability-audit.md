@@ -132,5 +132,5 @@ Not covered by this check: a real phone or tablet (touch feel, iOS Safari), land
 3. **No screen reader pass** (VoiceOver, TalkBack, NVDA). axe catches a lot but not everything, such as whether the reading order makes sense.
 4. **It may read as high-fidelity.** By team decision there is no rough-looking theme. The notice and the label carry the "early prototype" message. If graders say it looks finished, see `docs/refactor-plan.md` section 3.6 for the cheap fix.
 5. **Real devices** (iOS Safari especially, for `localStorage` in private mode and the `.ics` download).
-6. **Sample data.** Most stylists and every review are invented, and the one sample past visit is stored on first load. The notice says so; keep it that way.
+6. **Sample data.** Every stylist, review and portfolio photo is invented (the photos are AI-generated), and the one sample past visit is stored on first load. The notice says so; keep it that way.
 7. **Google Fonts** loads from the network, so offline the app falls back to system serif and sans fonts.
