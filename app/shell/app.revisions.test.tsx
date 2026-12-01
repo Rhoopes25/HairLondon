@@ -140,12 +140,12 @@ describe('speed: Book Now at the top of every main page', () => {
     ['/stylists', 'Stylists', 'Book Now', '/book'],
     ['/saved', 'Saved stylists', 'Book Now', '/book'],
     ['/appointments', 'My appointments', 'Book Now', '/book'],
-  ])('%s opens with a large Book Now', async (route, heading, label, href) => {
+  ])('%s opens with a filled Book Now by the title', async (route, heading, label, href) => {
     renderApp(route);
     await screen.findByRole('heading', { level: 1, name: heading });
     const link = within(screen.getByRole('main')).getByRole('link', { name: label });
     expect(link).toHaveAttribute('href', href);
-    expect(link.className).toMatch(/lg/);
+    expect(link.className).toMatch(/primary/);
     // It is the first thing she can tap, right under the page title.
     const main = screen.getByRole('main');
     expect(main.querySelector('a')).toBe(link);
