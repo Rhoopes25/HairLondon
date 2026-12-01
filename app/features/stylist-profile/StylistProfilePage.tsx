@@ -97,7 +97,6 @@ export function StylistProfilePage() {
   return (
     <>
       <BackLink to={backTo}>{backLabel}</BackLink>
-      <BookNowBar to={bookTo} label={`Book Now with ${first}`} />
       <ProfileHeader
         name={stylist.name}
         photoUrl={stylist.photo ? assetUrl(stylist.photo) : null}
@@ -109,6 +108,7 @@ export function StylistProfilePage() {
         reviewsTo={`${base}/reviews${search}`}
         bio={stylist.bio}
         aside={<SaveButton stylist={stylist} />}
+        action={<BookNowBar to={bookTo} label={`Book Now with ${first}`} inIntro />}
       >
         <Tabs
           value={current}
