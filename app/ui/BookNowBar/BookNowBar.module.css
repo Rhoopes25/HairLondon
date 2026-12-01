@@ -20,6 +20,12 @@
   max-width: 24rem;
 }
 
+@media (min-width: 640px) {
+  .inIntro a {
+    width: 14rem;
+  }
+}
+
 @media (min-width: 900px) {
   .inIntro a {
     width: 16rem;

@@ -30,11 +30,31 @@
   max-width: 34ch;
 }
 
-/* A page's main action sits above the title on a phone, then beside it from md (below). */
+/* A page's main action sits under the title and line on a phone, then beside the title from sm. */
 .action {
   display: flex;
   justify-content: center;
-  margin-bottom: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .withAction {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--space-6);
+  }
+
+  .withAction .action {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .withAction .text {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 /* The larger intro of the stylist pages: the same words, easier to read at a glance. */
@@ -108,24 +128,6 @@
 @media (min-width: 900px) {
   .intro {
     padding-top: 2.5rem;
-  }
-
-  .withAction {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: var(--space-6);
-  }
-
-  .withAction .action {
-    grid-column: 2;
-    grid-row: 1;
-    margin-bottom: 0;
-  }
-
-  .withAction .text {
-    grid-column: 1;
-    grid-row: 1;
   }
 
   .intro p {

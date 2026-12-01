@@ -146,10 +146,9 @@ describe('speed: Book Now at the top of every main page', () => {
     const link = within(screen.getByRole('main')).getByRole('link', { name: label });
     expect(link).toHaveAttribute('href', href);
     expect(link.className).toMatch(/lg/);
-    // It is the first thing in the page, above the title.
+    // It is the first thing she can tap, right under the page title.
     const main = screen.getByRole('main');
-    const first = main.querySelector('a, h1');
-    expect(first).toBe(link);
+    expect(main.querySelector('a')).toBe(link);
   });
 
   it('on a stylist’s page, books with that stylist', async () => {
