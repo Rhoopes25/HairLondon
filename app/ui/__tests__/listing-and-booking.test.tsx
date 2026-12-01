@@ -5,6 +5,7 @@ import { renderWithRouter } from '@app/test/render';
 import {
   BookBar,
   BookNowBar,
+  PageIntro,
   Button,
   ConfirmBar,
   Hero,
@@ -450,6 +451,19 @@ describe('BookNowBar', () => {
       'href',
       '/book/london',
     );
+  });
+});
+
+describe('BookNowBar in a PageIntro', () => {
+  it('comes before the title, so it is still the first thing on a phone', () => {
+    renderWithRouter(
+      <PageIntro title="Stylists" action={<BookNowBar to="/book" inIntro />}>
+        Meet them.
+      </PageIntro>,
+    );
+    const link = screen.getByRole('link', { name: 'Book Now' });
+    const heading = screen.getByRole('heading', { level: 1, name: 'Stylists' });
+    expect(link.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 

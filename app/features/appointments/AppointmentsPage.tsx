@@ -31,8 +31,9 @@ export function AppointmentsPage() {
 
   return (
     <>
-      <BookNowBar to="/book" />
-      <PageIntro title="My appointments">Your upcoming and past visits.</PageIntro>
+      <PageIntro action={<BookNowBar to="/book" inIntro />} title="My appointments">
+        Your upcoming and past visits.
+      </PageIntro>
 
       <div className={styles.columns}>
         <Section title="Upcoming">
