@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 import { AccountMenu } from '@app/features/account';
+import { useAccount } from '@app/services';
 import { NavBar } from '@app/ui';
 import type { NavLinkItem } from '@app/ui';
 import { Frame } from './Frame';
@@ -16,8 +17,11 @@ const NAV_LINKS: readonly NavLinkItem[] = [
   { to: '/book', label: 'Book' },
   { to: '/stylists', label: 'Stylists' },
   { to: '/appointments', label: 'Appointments' },
-  { to: '/saved', label: 'Saved' },
 ];
+
+// Saved only holds anything once she is signed in, so a guest's nav leaves it out instead of
+// leading her to an empty page. The /saved route still works for a direct link.
+const SAVED_LINK: NavLinkItem = { to: '/saved', label: 'Saved' };
 
 /**
  * Prefetch (patterns.dev): booking is the most likely next step from any main screen, so its code
@@ -42,8 +46,10 @@ function prefetchBooking() {
 /** The standard screen: the main navigation on top. */
 export function MainLayout() {
   useEffect(prefetchBooking, []);
+  const account = useAccount();
+  const links = account ? [...NAV_LINKS, SAVED_LINK] : NAV_LINKS;
   return (
-    <Frame header={<NavBar homeTo="/" links={NAV_LINKS} end={<AccountMenu />} />}>
+    <Frame header={<NavBar homeTo="/" links={links} end={<AccountMenu />} />}>
       <Outlet />
     </Frame>
   );
