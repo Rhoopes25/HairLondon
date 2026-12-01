@@ -6,7 +6,8 @@ import {
   SORT_LABELS,
 } from '@src/domain/stylists/browse';
 import type { BrowseOptions, SortKey } from '@src/domain/stylists/browse';
-import { SPECIALTY_AREAS, SPECIALTY_LABELS } from '@src/domain/models/specialty';
+import { SPECIALTY_LABELS } from '@src/domain/models/specialty';
+import { useServices } from '@app/services';
 import { Chip, ChipRow, Icon, TextButton } from '@app/ui';
 import { cx } from '@app/lib/cx';
 import styles from './BrowseControls.module.css';
@@ -28,6 +29,7 @@ export interface BrowseControlsProps {
  */
 export function BrowseControls({ browse, sort, searching, onChange }: BrowseControlsProps) {
   const panelId = useId();
+  const { offeredAreas } = useServices();
   const active = activeFilterCount(browse);
   // Open from the start when a link already narrows the list, so she can see why it is short.
   const [open, setOpen] = useState(() => active > 0 || browse.sort !== undefined);
@@ -118,7 +120,7 @@ export function BrowseControls({ browse, sort, searching, onChange }: BrowseCont
             >
               Any specialty
             </Chip>
-            {SPECIALTY_AREAS.map((area) => (
+            {offeredAreas.map((area) => (
               <Chip
                 key={area}
                 selected={browse.area === area}

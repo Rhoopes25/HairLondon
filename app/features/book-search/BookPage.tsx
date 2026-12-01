@@ -3,7 +3,6 @@ import { dayParts, formatDay } from '@src/domain/format/date';
 import { formatDuration } from '@src/domain/format/duration';
 import { firstName } from '@src/domain/format/name';
 import { formatStartingPrice, formatStartingPriceRange } from '@src/domain/format/price';
-import { SERVICE_IDS } from '@src/domain/models/service';
 import type { ServiceId } from '@src/domain/models/service';
 import { isIsoDate } from '@src/domain/models/time';
 import type { IsoDate } from '@src/domain/models/time';
@@ -24,7 +23,13 @@ import { openingChips } from '@app/features/scheduling';
 import { useDocumentTitle } from '@app/hooks/usePageBehavior';
 import { profilePath, queryString, readServiceIds } from '@app/lib/links';
 import { stylistCardIdentity, workThumbnails } from '@app/lib/stylist-card';
-import { useDistanceOrigin, useMyLocation, useSearchEnvironment, useStylists } from '@app/services';
+import {
+  useDistanceOrigin,
+  useMyLocation,
+  useSearchEnvironment,
+  useServices,
+  useStylists,
+} from '@app/services';
 import {
   BackLink,
   Button,
@@ -77,6 +82,7 @@ export function BookPage() {
   const navigate = useNavigate();
   const stylists = useStylists();
   const env = useSearchEnvironment();
+  const { offeredServiceIds } = useServices();
   const myLocation = useMyLocation();
   const origin = useDistanceOrigin();
   useDocumentTitle('Book');
@@ -86,7 +92,8 @@ export function BookPage() {
   const requestedTime = searchParams.get('time');
   const showingResults = searchParams.get('step') === RESULTS_STEP;
   const filters: Filters = {
-    serviceIds: readServiceIds(searchParams),
+    // A link can name a service that is switched off; it is simply dropped.
+    serviceIds: readServiceIds(searchParams).filter((id) => offeredServiceIds.includes(id)),
     // A day outside the strip (an old or typed link) is simply ignored.
     day: isIsoDate(requestedDay) && days.includes(requestedDay) ? requestedDay : undefined,
     timeOfDay: isTimeOfDay(requestedTime) ? requestedTime : undefined,
@@ -119,7 +126,10 @@ export function BookPage() {
     const picked = new Set(filters.serviceIds);
     if (!picked.delete(id)) picked.add(id);
     // Keep the catalog's order so the same picks always make the same link.
-    update({ ...filters, serviceIds: SERVICE_IDS.filter((existing) => picked.has(existing)) });
+    update({
+      ...filters,
+      serviceIds: offeredServiceIds.filter((existing) => picked.has(existing)),
+    });
   }
 
   const outcome = searchStylists(stylists, filters, env);
@@ -280,7 +290,7 @@ export function BookPage() {
           <Section title="What do you need?" large>
             <p className={styles.hint}>Pick as many as you like.</p>
             <ChipRow label="Services" wrap>
-              {SERVICE_IDS.map((id) => (
+              {offeredServiceIds.map((id) => (
                 <Chip
                   key={id}
                   selected={filters.serviceIds.includes(id)}

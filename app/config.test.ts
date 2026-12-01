@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { assetUrl, createConfig, photoSrcSet, routerBasename } from './config';
+import { assetUrl, createConfig, featureFlagsFor, photoSrcSet, routerBasename } from './config';
 
 describe('createConfig', () => {
   it('defaults to hash routing at the root', () => {
-    expect(createConfig({})).toEqual({ base: '/', routerMode: 'hash', apiUrl: null });
+    expect(createConfig({})).toEqual({
+      base: '/',
+      routerMode: 'hash',
+      apiUrl: null,
+      featureFlags: { mensServices: false },
+    });
+  });
+
+  it('turns features on from VITE_FEATURE_FLAGS', () => {
+    expect(createConfig({ VITE_FEATURE_FLAGS: 'mens' }).featureFlags).toEqual({
+      mensServices: true,
+    });
   });
 
   it('reads the router mode and api url', () => {
@@ -53,5 +64,18 @@ describe('routerBasename', () => {
   it('drops the trailing slash and is empty at the root', () => {
     expect(routerBasename('/HairLondon/')).toBe('/HairLondon');
     expect(routerBasename('/')).toBe('');
+  });
+});
+
+describe('featureFlagsFor', () => {
+  it('lets a link turn a feature on or off for one visit', () => {
+    expect(featureFlagsFor('?flags=mens', { mensServices: false })).toEqual({ mensServices: true });
+    expect(featureFlagsFor('?flags=-mens', { mensServices: true })).toEqual({
+      mensServices: false,
+    });
+  });
+
+  it('keeps the build defaults when the link says nothing', () => {
+    expect(featureFlagsFor('', { mensServices: false })).toEqual({ mensServices: false });
   });
 });

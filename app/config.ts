@@ -4,6 +4,9 @@
  * so changing hosts is a configuration change, never a code change.
  */
 
+import { DEFAULT_FLAGS, parseFeatureFlags } from '@src/domain/features/feature-flags';
+import type { FeatureFlags } from '@src/domain/features/feature-flags';
+
 export type RouterMode = 'hash' | 'browser';
 
 export interface AppConfig {
@@ -12,6 +15,8 @@ export interface AppConfig {
   readonly routerMode: RouterMode;
   /** Unused until a real backend exists. */
   readonly apiUrl: string | null;
+  /** Built features that can be switched on or off. Defaults come from VITE_FEATURE_FLAGS ("mens"). */
+  readonly featureFlags: FeatureFlags;
 }
 
 type Env = Readonly<Record<string, string | boolean | undefined>>;
@@ -35,10 +40,26 @@ export function createConfig(env: Env): AppConfig {
     base: normalizeBase(env.BASE_URL),
     routerMode: parseRouterMode(env.VITE_ROUTER_MODE),
     apiUrl: typeof apiUrl === 'string' && apiUrl !== '' ? apiUrl : null,
+    featureFlags: parseFeatureFlags(
+      typeof env.VITE_FEATURE_FLAGS === 'string' ? env.VITE_FEATURE_FLAGS : undefined,
+      DEFAULT_FLAGS,
+    ),
   };
 }
 
 export const config: AppConfig = createConfig(import.meta.env);
+
+/**
+ * The flags for this page load: the build's defaults, then `?flags=` before the `#` in the link
+ * (`?flags=mens` on, `?flags=-mens` off). The link override lets us turn a feature on for a demo
+ * or a test session without a new deploy.
+ */
+export function featureFlagsFor(
+  search: string,
+  base: FeatureFlags = config.featureFlags,
+): FeatureFlags {
+  return parseFeatureFlags(new URLSearchParams(search).get('flags'), base);
+}
 
 /** Builds a URL for a file in app/public, honoring the deployed base path. */
 export function assetUrl(path: string, base: string = config.base): string {
